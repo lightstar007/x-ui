@@ -1,4 +1,5 @@
 #!/bin/bash
+# x-ui 0.3.2 管理脚本（锁定版本）：安装/更新/更新脚本 都只从 lightstar007/x-ui 拉取，不会升级到官方 1.0.x
 
 red='\033[0;31m'
 green='\033[0;32m'
@@ -94,7 +95,7 @@ before_show_menu() {
 }
 
 install() {
-    bash <(curl -Ls https://raw.githubusercontent.com/vaxilu/x-ui/master/install.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/lightstar007/x-ui/main/install.sh)
     if [[ $? == 0 ]]; then
         if [[ $# == 0 ]]; then
             start
@@ -105,7 +106,7 @@ install() {
 }
 
 update() {
-    confirm "本功能会强制重装当前最新版，数据不会丢失，是否继续?" "n"
+    confirm "本功能会重装 x-ui 0.3.2（锁定版本，不会升级到官方新版），数据不会丢失，是否继续?" "n"
     if [[ $? != 0 ]]; then
         LOGE "已取消"
         if [[ $# == 0 ]]; then
@@ -113,7 +114,7 @@ update() {
         fi
         return 0
     fi
-    bash <(curl -Ls https://raw.githubusercontent.com/vaxilu/x-ui/master/install.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/lightstar007/x-ui/main/install.sh)
     if [[ $? == 0 ]]; then
         LOGI "更新完成，已自动重启面板 "
         exit 0
@@ -302,10 +303,10 @@ install_bbr() {
 }
 
 update_shell() {
-    wget -O /usr/bin/x-ui -N --no-check-certificate https://github.com/vaxilu/x-ui/raw/master/x-ui.sh
+    wget -O /usr/bin/x-ui -N --no-check-certificate https://raw.githubusercontent.com/lightstar007/x-ui/main/x-ui.sh
     if [[ $? != 0 ]]; then
         echo ""
-        LOGE "下载脚本失败，请检查本机能否连接 Github"
+        LOGE "下载脚本失败，请检查本机能否连接 raw.githubusercontent.com"
         before_show_menu
     else
         chmod +x /usr/bin/x-ui
